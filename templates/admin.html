@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Echo-ver2 | admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>admin</h1>
+    <form method="post" action="{{ url_for('admin') }}">
+        <input type="text" name="invite_code" placeholder="invite code" required><br>
+        <button type="submit">submit</button>
+    </form>
+    <br>
+    <a href="/">back</a>
+</body>
+</html>

@@ -60,20 +60,12 @@ def login():
     if user and check_password_hash(user["password"], password):
         session["user_id"]=user["id"]
         return redirect(url_for("dashboard"))
-    return render_template("login_error.html")
+    return "<h1>Invalid username or password</h1>"
 @app.route("/dashboard")
 def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
-    db=get_db()
-    user=db.execute(
-        "SELECT * FROM users WHERE id=?", (session["user_id"],)
-    ).fetchone()
-    posts=db.execute(
-        "SELECT p.*, u.username FROM posts p JOIN users u ON p.user_id=u.id ORDER BY p.created_at DESC"
-    ).fetchall()
-    db.close()
-    return render_template("dashboard.html", user=user, posts=posts)
+    return render_template("dashboard.html")
 @app.route("/logout")
 def logout():
     session.pop("user_id", None)
