@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo-ver2 | 掲示板</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Echo - 掲示板</h1>
+            <div class="user-info">
+                <p>ログイン中: <strong>{{ user['username'] }}</strong></p>
+                <a href="{{ url_for('logout') }}" class="btn-logout">ログアウト</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="posts">
+                <h2>投稿一覧</h2>
+                {% if posts %}
+                    <div class="posts-list">
+                        {% for post in posts %}
+                            <article class="post">
+                                <header class="post-header">
+                                    <h3 class="post-author">{{ post['username'] }}</h3>
+                                    <time class="post-date">{{ post['created_at'] }}</time>
+                                </header>
+                                <div class="post-content">
+                                    <p>{{ post['content'] }}</p>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-posts">投稿がまだありません</p>
+                {% endif %}
+            </section>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="/">← トップへ戻る</a>
+            </nav>
+        </footer>
+    </div>
+</body>
+</html>

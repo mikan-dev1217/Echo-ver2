@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo-ver2 | 登録</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ユーザー登録</h1>
+        <form method="post" action="{{ url_for('register') }}">
+            <fieldset>
+                <legend>登録情報を入力</legend>
+                <div class="form-group">
+                    <label for="username">ユーザー名</label>
+                    <input type="text" id="username" name="username" placeholder="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">パスワード</label>
+                    <input type="password" id="password" name="password" placeholder="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="realname">本名</label>
+                    <input type="text" id="realname" name="realname" placeholder="real name" required>
+                </div>
+                <div class="form-group">
+                    <label for="invite_code">招待コード</label>
+                    <input type="text" id="invite_code" name="invite_code" placeholder="invite code" required>
+                </div>
+                <button type="submit" class="btn-primary">登録</button>
+            </fieldset>
+        </form>
+        <nav>
+            <a href="/">← トップへ戻る</a>
+        </nav>
+    </div>
+</body>
+</html>
