@@ -11,7 +11,9 @@
         <header>
             <h1>Echo - 掲示板</h1>
             <div class="user-info">
-                <p>ログイン中: <strong>{{ user['username'] }}</strong></p>
+                {% if user %}
+                    <p>ログイン中: <strong>{{ user['username'] }}</strong></p>
+                {% endif %}
                 <a href="{{ url_for('logout') }}" class="btn-logout">ログアウト</a>
             </div>
         </header>
