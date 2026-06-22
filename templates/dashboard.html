@@ -20,6 +20,10 @@
 
         <main>
             <section class="posts">
+                <form id="post-form" method="post" action="{{ url_for('create_post') }}">
+                    <input type="text" name="post-content" id="post-content" placeholder="投稿内容を入力..." maxlength="500">
+                    <button id="post-button">投稿</button>
+                </form>
                 <h2>投稿一覧</h2>
                 {% if posts %}
                     <div class="posts-list">

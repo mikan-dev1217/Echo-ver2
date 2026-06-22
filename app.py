@@ -44,6 +44,21 @@ def register():
     db.commit()
     db.close()
     return render_template("register_success.html")
+@app.route("/create_post",methods=["GET","POST"])
+def create_post():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+    if request.method=="GET":
+        return render_template("dashboard.html")
+    post_content=request.form["post-content"]
+    db=get_db()
+    db.execute(
+        "INSERT INTO posts (user_id, content) VALUES (?, ?)",
+        (session["user_id"], post_content)
+    )
+    db.commit()
+    db.close()
+    return redirect(url_for("dashboard"))
 @app.route("/login",methods=["GET","POST"])
 def login():
     if "user_id" in session:
@@ -65,7 +80,15 @@ def login():
 def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
-    return render_template("dashboard.html")
+    db=get_db()
+    posts=db.execute(  
+        "SELECT posts.content, users.username, posts.created_at " \
+        "FROM posts JOIN users " \
+        "ON posts.user_id=users.id " \
+        "ORDER BY posts.id DESC"
+    ).fetchall()
+    db.close()
+    return render_template("dashboard.html", posts=posts)
 @app.route("/logout")
 def logout():
     session.pop("user_id", None)
